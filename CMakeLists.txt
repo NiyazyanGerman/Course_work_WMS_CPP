@@ -49,6 +49,10 @@ qt_add_executable(WMS
     format_mwms/file_formater.h format_mwms/file_formater.cpp
     format_mwms/serializer.h format_mwms/serializer.cpp
     core/wms_seriaizable_base.cpp core/wms_seriaizable_base.h
+    format_mwms/condition_file_formater_logs.h
+    warehouse_topology.h warehouse_topology.cpp
+    format_mwms/file_worker_pool.h format_mwms/file_worker_pool.cpp
+
 )
 
 target_link_libraries(WMS

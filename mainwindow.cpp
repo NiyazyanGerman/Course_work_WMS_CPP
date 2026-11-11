@@ -20,3 +20,9 @@ void MainWindow::on_btn_add_new_product_clicked()
     form->exec();
 }
 
+
+void MainWindow::on_btn_generate_topology_clicked()
+{
+
+}
+

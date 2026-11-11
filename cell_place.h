@@ -6,16 +6,15 @@ class object_product;
 
 class cell_place
 {
-    using text_ptr = std::unique_ptr<char[]>;
+    using text = std::string;
 
 
    // std::unique_ptr<object_product> current_product_in_cell; // bytes 8
-    text_ptr unique_indeficator_cell = nullptr; // 4 bytes
-    text_ptr zone; // 8 bytes
-    text_ptr row; // 8 bytes
-    text_ptr section; // 8 bytes
-    text_ptr level; // 8 bytes
-
+    text unique_indeficator_cell = nullptr; // 4 bytes
+    text zone; // 8 bytes
+    text row; // 8 bytes
+    text section; // 8 bytes
+    text level; // 8 bytes
     short id_Shelving_in_warehouse; // 2 bytes
 
 public:

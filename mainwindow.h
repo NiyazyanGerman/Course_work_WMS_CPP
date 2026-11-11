@@ -20,6 +20,8 @@ public:
 private slots:
     void on_btn_add_new_product_clicked();
 
+    void on_btn_generate_topology_clicked();
+
 private:
     Ui::MainWindow *ui;
 };

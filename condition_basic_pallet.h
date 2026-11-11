@@ -15,6 +15,13 @@ Blocked,
 Exit
 };
 
+enum class PalletType : std::uint8_t {
+    Unknown = 0,
+    EUR,
+    FIN,
+    USA,
+};
+
 struct passport_basic_pallet
 {
     std::unique_ptr<char[]> unique_id;

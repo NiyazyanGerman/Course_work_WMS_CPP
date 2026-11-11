@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>680</width>
-    <height>550</height>
+    <height>620</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -105,7 +105,7 @@ QDialogButtonBox QPushButton { min-width: 90px; }
    <item>
     <widget class="QTabWidget" name="tabWidget">
      <property name="currentIndex">
-      <number>0</number>
+      <number>1</number>
      </property>
      <widget class="QWidget" name="tab_main">
       <attribute name="title">
@@ -185,39 +185,91 @@ QDialogButtonBox QPushButton { min-width: 90px; }
          </property>
          <item>
           <property name="text">
-           <string>Не указана</string>
+           <string>-- Не указана --</string>
           </property>
          </item>
          <item>
           <property name="text">
-           <string>Диски</string>
+           <string>Автотовары: Запчасти и аксессуары</string>
           </property>
          </item>
          <item>
           <property name="text">
-           <string>Шины</string>
+           <string>Автотовары: Шины и диски</string>
           </property>
          </item>
          <item>
           <property name="text">
-           <string>Масла и жидкости</string>
+           <string>Автотовары: ГСМ, масла и тех. жидкости (ADR)</string>
           </property>
          </item>
          <item>
           <property name="text">
-           <string>Аксессуары</string>
+           <string>Электроника: Бытовая техника (КГТ)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Электроника: Цифровая техника (Ценный груз)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Продукты: Сухая бакалея</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Продукты: Рефрижерация (+2°C... +4°C)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Одежда, обувь и текстиль (Маркировка)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Косметика и бытовая химия</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Строительные материалы и инструмент</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Опасные грузы (ADR / Химия)</string>
           </property>
          </item>
         </widget>
        </item>
        <item row="5" column="0">
+        <widget class="QLabel" name="label_tnved">
+         <property name="text">
+          <string>Код ТН ВЭД РФ</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1" colspan="2">
+        <widget class="QLineEdit" name="lineEdit_tnved">
+         <property name="inputMask">
+          <string>9999999999</string>
+         </property>
+         <property name="placeholderText">
+          <string>10 знаков для таможни / ЕГАИС</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
         <widget class="QLabel" name="label_unit">
          <property name="text">
           <string>Базовая единица *</string>
          </property>
         </widget>
        </item>
-       <item row="5" column="1" colspan="2">
+       <item row="6" column="1" colspan="2">
         <widget class="QComboBox" name="comboBox_unit">
          <item>
           <property name="text">
@@ -241,35 +293,47 @@ QDialogButtonBox QPushButton { min-width: 90px; }
          </item>
         </widget>
        </item>
-       <item row="6" column="0">
+       <item row="7" column="0">
         <widget class="QLabel" name="label_barcode">
          <property name="text">
           <string>Штрихкод</string>
          </property>
         </widget>
        </item>
-       <item row="6" column="1" colspan="2">
+       <item row="7" column="1" colspan="2">
         <widget class="QLineEdit" name="lineEdit_barcode">
          <property name="placeholderText">
           <string/>
          </property>
         </widget>
        </item>
-       <item row="7" column="0" colspan="2">
+       <item row="8" column="0" colspan="2">
         <widget class="QLabel" name="label_barcode_preview">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>520</width>
+           <height>120</height>
+          </size>
+         </property>
          <property name="text">
           <string/>
          </property>
         </widget>
        </item>
-       <item row="7" column="2">
+       <item row="8" column="2">
         <widget class="QPushButton" name="btn_print_barcode">
          <property name="text">
           <string>Печать ШК</string>
          </property>
         </widget>
        </item>
-       <item row="8" column="0" colspan="3">
+       <item row="9" column="0" colspan="3">
         <spacer name="verticalSpacer_main">
          <property name="orientation">
           <enum>Qt::Orientation::Vertical</enum>
@@ -411,17 +475,17 @@ QDialogButtonBox QPushButton { min-width: 90px; }
         <widget class="QComboBox" name="comboBox_temp">
          <item>
           <property name="text">
-           <string>Обычный (+5...+25)</string>
+           <string>Обычный (+5...+25°C)</string>
           </property>
          </item>
          <item>
           <property name="text">
-           <string>Холод (-18...0)</string>
+           <string>Холод (0...+4°C)</string>
           </property>
          </item>
          <item>
           <property name="text">
-           <string>Морозилка (ниже -18)</string>
+           <string>Заморозка (ниже -18°C)</string>
           </property>
          </item>
         </widget>
@@ -443,25 +507,93 @@ QDialogButtonBox QPushButton { min-width: 90px; }
      </widget>
      <widget class="QWidget" name="tab_tariffs">
       <attribute name="title">
-       <string>3. Тарифы</string>
+       <string>3. Тарифы и Учет</string>
       </attribute>
       <layout class="QGridLayout" name="gridLayout_tariffs">
-       <item row="0" column="0" colspan="3">
-        <widget class="QLabel" name="label_title_tariffs">
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_handling_price">
+         <property name="toolTip">
+          <string>Стоимость разгрузки/погрузки одной паллеты</string>
+         </property>
          <property name="text">
-          <string>Коммерческие условия (3PL)</string>
+          <string>Тариф погрузки, руб/паллета</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0" colspan="3">
+        <widget class="QLabel" name="label_title_flags">
+         <property name="text">
+          <string>Особенности учёта РФ</string>
          </property>
          <property name="role" stdset="0">
           <string>section_title</string>
          </property>
         </widget>
        </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="label_tariff_group">
-         <property name="text">
-          <string>Группа тарифов</string>
+       <item row="4" column="1" colspan="2">
+        <widget class="QComboBox" name="comboBox_nds">
+         <item>
+          <property name="text">
+           <string>20% (Основная)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>10% (Льготная)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Без НДС (УСН)</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="3" column="1" colspan="2">
+        <widget class="QLineEdit" name="lineEdit_handling_price">
+         <property name="placeholderText">
+          <string/>
          </property>
         </widget>
+       </item>
+       <item row="6" column="0" colspan="3">
+        <layout class="QGridLayout" name="gridLayout_flags">
+         <item row="0" column="0">
+          <widget class="QCheckBox" name="checkBox_serial">
+           <property name="text">
+            <string>Серийный учёт</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QCheckBox" name="checkBox_batch">
+           <property name="text">
+            <string>Партионный учёт</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QCheckBox" name="checkBox_fragile">
+           <property name="text">
+            <string>Хрупкий груз</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QCheckBox" name="checkBox_marking">
+           <property name="text">
+            <string>Маркировка (Честный Знак)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0" colspan="2">
+          <widget class="QCheckBox" name="checkBox_expiration">
+           <property name="text">
+            <string>Контроль сроков годности (FEFO-учет)</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </item>
        <item row="1" column="1" colspan="2">
         <widget class="QComboBox" name="comboBox_tariff_group">
@@ -492,75 +624,10 @@ QDialogButtonBox QPushButton { min-width: 90px; }
          </property>
         </widget>
        </item>
-       <item row="2" column="1" colspan="2">
-        <widget class="QLineEdit" name="lineEdit_storage_price">
-         <property name="placeholderText">
-          <string/>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="0">
-        <widget class="QLabel" name="label_handling_price">
-         <property name="toolTip">
-          <string>Стоимость разгрузки/погрузки одной паллеты</string>
-         </property>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_nds">
          <property name="text">
-          <string>Тариф погрузки, руб/паллета</string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="1" colspan="2">
-        <widget class="QLineEdit" name="lineEdit_handling_price">
-         <property name="placeholderText">
-          <string/>
-         </property>
-        </widget>
-       </item>
-       <item row="4" column="0" colspan="3">
-        <widget class="QLabel" name="label_title_flags">
-         <property name="text">
-          <string>Особенности учёта</string>
-         </property>
-         <property name="role" stdset="0">
-          <string>section_title</string>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="0" colspan="3">
-        <layout class="QHBoxLayout" name="hbox_flags">
-         <item>
-          <widget class="QCheckBox" name="checkBox_serial">
-           <property name="text">
-            <string>Серийный учёт</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QCheckBox" name="checkBox_batch">
-           <property name="text">
-            <string>Партионный учёт</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QCheckBox" name="checkBox_fragile">
-           <property name="text">
-            <string>Хрупкий груз</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item row="6" column="0" colspan="3">
-        <widget class="QLabel" name="label_hint_tariff">
-         <property name="text">
-          <string>Примечание: Тарифы могут быть изменены вручную в договоре. Эти значения используются для автоматического выставления счетов.</string>
-         </property>
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-         <property name="role" stdset="0">
-          <string>hint</string>
+          <string>Ставка НДС (для актов)</string>
          </property>
         </widget>
        </item>
@@ -576,6 +643,30 @@ QDialogButtonBox QPushButton { min-width: 90px; }
           </size>
          </property>
         </spacer>
+       </item>
+       <item row="2" column="1" colspan="2">
+        <widget class="QLineEdit" name="lineEdit_storage_price">
+         <property name="placeholderText">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_tariff_group">
+         <property name="text">
+          <string>Группа тарифов</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0" colspan="3">
+        <widget class="QLabel" name="label_title_tariffs">
+         <property name="text">
+          <string>Коммерческие условия (3PL)</string>
+         </property>
+         <property name="role" stdset="0">
+          <string>section_title</string>
+         </property>
+        </widget>
        </item>
       </layout>
      </widget>

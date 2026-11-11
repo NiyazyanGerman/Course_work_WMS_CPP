@@ -7,14 +7,81 @@
     <x>0</x>
     <y>0</y>
     <width>1028</width>
-    <height>650</height> <!-- Немного увеличили высоту под новые формы -->
+    <height>852</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">
+   <string notr="true">/* ================= QSpinBox / QDoubleSpinBox ================= */
+QSpinBox, QDoubleSpinBox {
+    background: #ffffff;
+    border: 1px solid #c9c2ad;
+    border-radius: 4px;
+    padding: 4px 6px;
+    padding-right: 22px;
+    min-height: 20px;
+    selection-background-color: #c9752f;
+    selection-color: #ffffff;
+}
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #8a9a5b;
+}
+QSpinBox:disabled, QDoubleSpinBox:disabled {
+    background: #f0ebde;
+    color: #9a9a8a;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button,
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 18px;
+    background: #e9e3d3;
+    border-left: 1px solid #c9c2ad;
+}
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-position: top right;
+    border-top-right-radius: 3px;
+    margin: 1px 1px 0 0;
+}
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-position: bottom right;
+    border-bottom-right-radius: 3px;
+    margin: 0 1px 1px 0;
+}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background: #d9d2bd;
+}
+QSpinBox::up-button:pressed, QDoubleSpinBox::up-button:pressed,
+QSpinBox::down-button:pressed, QDoubleSpinBox::down-button:pressed {
+    background: #c9752f;
+}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 5px solid #4a4a3f;
+}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #4a4a3f;
+}
+QSpinBox::up-arrow:hover, QDoubleSpinBox::up-arrow:hover,
+QSpinBox::down-arrow:hover, QDoubleSpinBox::down-arrow:hover {
+    border-bottom-color: #ffffff;
+    border-top-color: #ffffff;
+}
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled {
+    border-bottom-color: #c9c2ad;
+}
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled {
+    border-top-color: #c9c2ad;
+}
 QTabWidget::pane {
     border: 2px solid #8a9a5b;
     border-radius: 6px;
@@ -64,7 +131,6 @@ QPushButton {
 QPushButton:hover  { background: #7a8a4b; }
 QPushButton:pressed { background: #6a7a3b; }
 
-/* Стили для вкладки Топологии */
 QGroupBox {
     background: #ffffff;
     border: 1px solid #c9c2ad;
@@ -80,13 +146,17 @@ QGroupBox::title {
     left: 10px;
     padding: 0 5px;
 }
-QLabel[role=&quot;topo_lbl&quot;] {
-    font-weight: normal;
-    color: #4a4a3f;
-}
 
-/* Стили для кнопок отчетов */
-QPushButton[role=&quot;report_btn&quot;] {
+QPushButton#btn_report_stock,
+QPushButton#btn_report_occupancy,
+QPushButton#btn_report_deadstock,
+QPushButton#btn_report_by_client,
+QPushButton#btn_report_client_debt,
+QPushButton#btn_report_inbound,
+QPushButton#btn_report_outbound,
+QPushButton#btn_report_movements,
+QPushButton#btn_report_billing,
+QPushButton#btn_report_abc {
     background: transparent;
     color: #33332b;
     border: 1px solid transparent;
@@ -95,21 +165,41 @@ QPushButton[role=&quot;report_btn&quot;] {
     text-align: left;
     font-weight: normal;
 }
-QPushButton[role=&quot;report_btn&quot;]:hover {
+QPushButton#btn_report_stock:hover,
+QPushButton#btn_report_occupancy:hover,
+QPushButton#btn_report_deadstock:hover,
+QPushButton#btn_report_by_client:hover,
+QPushButton#btn_report_client_debt:hover,
+QPushButton#btn_report_inbound:hover,
+QPushButton#btn_report_outbound:hover,
+QPushButton#btn_report_movements:hover,
+QPushButton#btn_report_billing:hover,
+QPushButton#btn_report_abc:hover {
     background: #e9e3d3;
     border-color: #c9c2ad;
     color: #2f3a1a;
 }
-QPushButton[role=&quot;report_btn&quot;]:pressed {
-    background: #c9752f;
-    color: #ffffff;
-}
-QLabel[role=&quot;group_title&quot;] {
+
+QLabel#label_group_1,
+QLabel#label_group_2,
+QLabel#label_group_3,
+QLabel#label_group_4 {
     font-weight: bold;
     color: #8a9a5b;
     margin-top: 10px;
     margin-bottom: 2px;
     font-size: 11pt;
+}
+QLabel#lbl_pallet_total_summary,
+QLabel#lbl_equip_total_summary {
+    font-weight: bold;
+    color: #8a9a5b;
+    font-size: 11pt;
+}
+QLabel#lbl_pallets_hint,
+QLabel#lbl_equipment_hint {
+    font-size: 9pt;
+    color: #8a9a5b;
 }
 
 QLineEdit, QComboBox, QSpinBox, QDateEdit {
@@ -137,306 +227,1701 @@ QTableView, QTableWidget {
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QTabWidget" name="tabWidget">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>1011</width>
-      <height>600</height>
-     </rect>
-    </property>
-    <property name="currentIndex">
-     <number>1</number>
-    </property>
-
-    <!-- ВКЛАДКА 1: НОМЕНКЛАТУРА -->
-    <widget class="QWidget" name="tab">
-     <attribute name="title">
-      <string>[1] Номенклатура </string>
-     </attribute>
-     <layout class="QVBoxLayout" name="verticalLayout_tab1">
-      <item>
-       <widget class="QTableWidget" name="tableWidget">
-        <property name="alternatingRowColors"><bool>true</bool></property>
-        <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
-        <property name="sortingEnabled"><bool>true</bool></property>
-        <column><property name="text"><string>Артикул (SKU)</string></property></column>
-        <column><property name="text"><string>Наименование товара</string></property></column>
-        <column><property name="text"><string>Владелец (Клиент)</string></property></column>
-        <column><property name="text"><string>Количество на складе</string></property></column>
-        <column><property name="text"><string>Ед. изм.</string></property></column>
-        <column><property name="text"><string>Место хранения</string></property></column>
-        <column><property name="text"><string>Штрих-код</string></property></column>
-       </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout_buttons">
-        <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-        <item><widget class="QPushButton" name="btn_add_new_product"><property name="minimumSize"><size><width>181</width><height>41</height></size></property><property name="text"><string>Добавить новый товар</string></property></widget></item>
+   <layout class="QVBoxLayout" name="verticalLayout_central">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>1</number>
+      </property>
+      <widget class="QWidget" name="tab_nomenclature">
+       <attribute name="title">
+        <string>[1] Номенклатура </string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_tab1">
+        <item>
+         <widget class="QTableWidget" name="tableWidget">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+          </property>
+          <property name="sortingEnabled">
+           <bool>true</bool>
+          </property>
+          <column>
+           <property name="text">
+            <string>Артикул (SKU)</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Наименование товара</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Владелец (Клиент)</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Количество на складе</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Ед. изм.</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Место хранения</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Штрих-код</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_add_new_product">
+            <property name="minimumSize">
+             <size>
+              <width>181</width>
+              <height>41</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Добавить новый товар</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
        </layout>
-      </item>
-     </layout>
-    </widget>
-
-    <!-- ============================================================== -->
-    <!-- ВКЛАДКА 2: ТОПОЛОГИЯ СКЛАДА (ПЕРЕДЕЛАНА) -->
-    <!-- ============================================================== -->
-    <widget class="QWidget" name="tab_2">
-     <attribute name="title">
-      <string>[2] ТОПОЛОГИЯ СКЛАДА</string>
-     </attribute>
-     <layout class="QVBoxLayout" name="verticalLayout_tab2">
-
-      <item>
-       <widget class="QTabWidget" name="tabWidget_2">
-        <property name="currentIndex">
-         <number>0</number>
-        </property>
-
-        <!-- ВНУТРЕННЯЯ ВКЛАДКА 1: ФИЗИЧЕСКАЯ ТОПОЛОГИЯ -->
-        <widget class="QWidget" name="tab_8">
-         <attribute name="title">
-          <string>Генератор структуры склада</string>
-         </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_tab8">
-
-          <item>
-           <widget class="QGroupBox" name="group_zones">
-            <property name="title"><string>1. Зона (Создается по одной)</string></property>
-            <layout class="QHBoxLayout" name="hbox_zones">
-             <item><widget class="QLabel" name="lbl_z_name"><property name="text"><string>Название зоны:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_z_name"><property name="placeholderText"><string>Например: A или Зона_Хранения</string></property></widget></item>
-             <item><widget class="QPushButton" name="btn_add_zone"><property name="text"><string>Добавить зону</string></property></widget></item>
-             <item><spacer name="spacer_z"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <widget class="QGroupBox" name="group_aisles">
-            <property name="title"><string>2. Проходы (Ряды)</string></property>
-            <layout class="QHBoxLayout" name="hbox_aisles">
-             <item><widget class="QLabel" name="lbl_a_from"><property name="text"><string>От:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_a_from"><property name="placeholderText"><string>01</string></property></widget></item>
-             <item><widget class="QLabel" name="lbl_a_to"><property name="text"><string>До:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_a_to"><property name="placeholderText"><string>100</string></property></widget></item>
-             <item><spacer name="spacer_a"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <widget class="QGroupBox" name="group_sections">
-            <property name="title"><string>3. Секции (Бэи)</string></property>
-            <layout class="QHBoxLayout" name="hbox_sections">
-             <item><widget class="QLabel" name="lbl_s_from"><property name="text"><string>От:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_s_from"><property name="placeholderText"><string>01</string></property></widget></item>
-             <item><widget class="QLabel" name="lbl_s_to"><property name="text"><string>До:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_s_to"><property name="placeholderText"><string>2400</string></property></widget></item>
-             <item><spacer name="spacer_s"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <widget class="QGroupBox" name="group_tiers">
-            <property name="title"><string>4. Ярусы (Уровни)</string></property>
-            <layout class="QHBoxLayout" name="hbox_tiers">
-             <item><widget class="QLabel" name="lbl_t_from"><property name="text"><string>От:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_t_from"><property name="placeholderText"><string>1</string></property></widget></item>
-             <item><widget class="QLabel" name="lbl_t_to"><property name="text"><string>До:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_t_to"><property name="placeholderText"><string>5</string></property></widget></item>
-             <item><spacer name="spacer_t"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <widget class="QGroupBox" name="group_cells">
-            <property name="title"><string>5. Ячейки (Адреса)</string></property>
-            <layout class="QHBoxLayout" name="hbox_cells">
-             <item><widget class="QLabel" name="lbl_c_from"><property name="text"><string>От:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_c_from"><property name="placeholderText"><string>01</string></property></widget></item>
-             <item><widget class="QLabel" name="lbl_c_to"><property name="text"><string>До:</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item><widget class="QLineEdit" name="edit_c_to"><property name="placeholderText"><string>10</string></property></widget></item>
-             <item><spacer name="spacer_c"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <spacer name="spacer_topo_bot">
-            <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
-            <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
-           </spacer>
-          </item>
-
-          <item>
-           <widget class="QPushButton" name="btn_generate_topology">
-            <property name="minimumSize"><size><width>0</width><height>45</height></size></property>
-            <property name="text"><string>Сгенерировать структуру склада</string></property>
-            <property name="styleSheet"><string notr="true">background: #c9752f; font-size: 11pt;</string></property>
-           </widget>
-          </item>
-
-         </layout>
-        </widget>
-
-        <!-- ВНУТРЕННЯЯ ВКЛАДКА 2: ПАЛЛЕТЫ -->
-        <widget class="QWidget" name="tab_9">
-         <attribute name="title">
-          <string>Паллетоместа и Оборудование</string>
-         </attribute>
-         <layout class="QVBoxLayout" name="verticalLayout_tab9">
-
-          <item>
-           <widget class="QGroupBox" name="group_pallets_info">
-            <property name="title"><string>Состояние паллетного парка</string></property>
-            <layout class="QGridLayout" name="gridLayout_pallets">
-
-             <!-- Заголовки колонок -->
-             <item row="0" column="0"><widget class="QLabel" name="lbl_h_type"><property name="text"><string>Тип паллеты</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="0" column="1"><widget class="QLabel" name="lbl_h_total"><property name="text"><string>Всего (шт)</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="0" column="2"><widget class="QLabel" name="lbl_h_work"><property name="text"><string>Рабочие</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="0" column="3"><widget class="QLabel" name="lbl_h_broken"><property name="text"><string>Сломаны / Ремонт</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-
-             <!-- EUR -->
-             <item row="1" column="0"><widget class="QLabel" name="lbl_euro"><property name="text"><string>EUR (800x1200):</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="1" column="1"><widget class="QSpinBox" name="spin_euro_total"><property name="maximum"><number>99999</number></property><property name="value"><number>100</number></property></widget></item>
-             <item row="1" column="2"><widget class="QSpinBox" name="spin_euro_work"><property name="maximum"><number>99999</number></property><property name="value"><number>95</number></property></widget></item>
-             <item row="1" column="3"><widget class="QSpinBox" name="spin_euro_broken"><property name="maximum"><number>99999</number></property><property name="value"><number>5</number></property></widget></item>
-
-             <!-- FIN -->
-             <item row="2" column="0"><widget class="QLabel" name="lbl_fin"><property name="text"><string>FIN (1000x1200):</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="2" column="1"><widget class="QSpinBox" name="spin_fin_total"><property name="maximum"><number>99999</number></property><property name="value"><number>40</number></property></widget></item>
-             <item row="2" column="2"><widget class="QSpinBox" name="spin_fin_work"><property name="maximum"><number>99999</number></property><property name="value"><number>40</number></property></widget></item>
-             <item row="2" column="3"><widget class="QSpinBox" name="spin_fin_broken"><property name="maximum"><number>99999</number></property><property name="value"><number>0</number></property></widget></item>
-
-             <!-- USA -->
-             <item row="3" column="0"><widget class="QLabel" name="lbl_usa"><property name="text"><string>USA (1200x1200):</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="3" column="1"><widget class="QSpinBox" name="spin_usa_total"><property name="maximum"><number>99999</number></property><property name="value"><number>20</number></property></widget></item>
-             <item row="3" column="2"><widget class="QSpinBox" name="spin_usa_work"><property name="maximum"><number>99999</number></property><property name="value"><number>20</number></property></widget></item>
-             <item row="3" column="3"><widget class="QSpinBox" name="spin_usa_broken"><property name="maximum"><number>99999</number></property><property name="value"><number>0</number></property></widget></item>
-
-             <item row="4" column="0" colspan="4"><widget class="QLabel" name="lbl_p_hint"><property name="text"><string>* Всего = Рабочие + Сломаны. Значение 'Всего' рассчитывается автоматически.</string></property><property name="role" stdset="0"><string>topo_lbl</string></property><property name="styleSheet"><string notr="true">font-size: 8pt; color: #8a9a5b;</string></property></widget></item>
-
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <widget class="QGroupBox" name="group_equip">
-            <property name="title"><string>Техника на складе</string></property>
-            <layout class="QGridLayout" name="gridLayout_equip">
-
-             <item row="0" column="0"><widget class="QLabel" name="lbl_eq_fork"><property name="text"><string>Погрузчики (шт.):</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="0" column="1"><widget class="QSpinBox" name="spin_eq_fork"><property name="maximum"><number>100</number></property><property name="value"><number>2</number></property></widget></item>
-
-             <item row="1" column="0"><widget class="QLabel" name="lbl_eq_stack"><property name="text"><string>Штабелёры (шт.):</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="1" column="1"><widget class="QSpinBox" name="spin_eq_stack"><property name="maximum"><number>100</number></property><property name="value"><number>1</number></property></widget></item>
-
-             <item row="2" column="0"><widget class="QLabel" name="lbl_eq_scan"><property name="text"><string>Сканеры ШК (шт.):</string></property><property name="role" stdset="0"><string>topo_lbl</string></property></widget></item>
-             <item row="2" column="1"><widget class="QSpinBox" name="spin_eq_scan"><property name="maximum"><number>100</number></property><property name="value"><number>4</number></property></widget></item>
-
-            </layout>
-           </widget>
-          </item>
-
-          <item>
-           <spacer name="spacer_pallet_bot">
-            <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
-            <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
-           </spacer>
-          </item>
-
-          <item>
-           <widget class="QPushButton" name="btn_save_pallets">
-            <property name="minimumSize"><size><width>0</width><height>45</height></size></property>
-            <property name="text"><string>Сохранить данные о паллетах</string></property>
-            <property name="styleSheet"><string notr="true">background: #8a9a5b; font-size: 11pt;</string></property>
-           </widget>
-          </item>
-
-         </layout>
-        </widget>
-
-       </widget>
-      </item>
-
-     </layout>
-    </widget>
-    <!-- ============================================================== -->
-
-    <!-- ВКЛАДКА 3: ПРИЕМКА -->
-    <widget class="QWidget" name="tab_3">
-     <attribute name="title">
-      <string>[3] ПРИЕМКА</string>
-     </attribute>
-    </widget>
-
-    <!-- ВКЛАДКА 4: ОТГРУЗКА -->
-    <widget class="QWidget" name="tab_4">
-     <attribute name="title">
-      <string>[4] Отгрузка</string>
-     </attribute>
-    </widget>
-
-    <!-- ВКЛАДКА 5: ОТЧЕТЫ -->
-    <widget class="QWidget" name="tab_5">
-     <attribute name="title">
-      <string>[5] Отчеты</string>
-     </attribute>
-     <layout class="QHBoxLayout" name="horizontalLayout_tab5">
-      <item>
-       <widget class="QWidget" name="widget_reports_menu" native="true">
-        <property name="minimumSize"><size><width>250</width><height>0</height></size></property>
-        <property name="maximumSize"><size><width>300</width><height>16777215</height></size></property>
-        <layout class="QVBoxLayout" name="verticalLayout_reports_menu">
-         <property name="spacing"><number>2</number></property>
-         <item><widget class="QLabel" name="label_group_1"><property name="text"><string>Склад и Остатки</string></property><property name="role" stdset="0"><string>group_title</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_stock"><property name="text"><string>Остатки на складе</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_occupancy"><property name="text"><string>Загруженность склада</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_deadstock"><property name="text"><string>Залежалый товар</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QLabel" name="label_group_2"><property name="text"><string>Клиенты (3PL)</string></property><property name="role" stdset="0"><string>group_title</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_by_client"><property name="text"><string>Остатки по клиентам</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_client_debt"><property name="text"><string>Задолженности клиентов</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QLabel" name="label_group_3"><property name="text"><string>Движение товара</string></property><property name="role" stdset="0"><string>group_title</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_inbound"><property name="text"><string>Журнал приёмок</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_outbound"><property name="text"><string>Журнал отгрузок</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_movements"><property name="text"><string>История перемещений</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QLabel" name="label_group_4"><property name="text"><string>Аналитика и Биллинг</string></property><property name="role" stdset="0"><string>group_title</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_billing"><property name="text"><string>Начисления за хранение</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><widget class="QPushButton" name="btn_report_abc"><property name="text"><string>ABC-анализ товаров</string></property><property name="role" stdset="0"><string>report_btn</string></property></widget></item>
-         <item><spacer name="verticalSpacer_menu"><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
-        </layout>
-       </widget>
-      </item>
-      <item>
-       <widget class="QFrame" name="frame_report_viewer">
-        <property name="styleSheet"><string notr="true">QFrame { background: #ffffff; border: 1px solid #c9c2ad; border-radius: 4px; }</string></property>
-        <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
-        <property name="frameShadow"><enum>QFrame::Shadow::Sunken</enum></property>
-        <layout class="QVBoxLayout" name="verticalLayout_report_viewer">
-         <item><widget class="QLabel" name="label_report_header"><property name="text"><string>Выберите отчет в меню слева...</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
-         <item><widget class="QTableWidget" name="tableWidget_report_data"><property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property><property name="alternatingRowColors"><bool>true</bool></property></widget></item>
-        </layout>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-
-    <widget class="QWidget" name="tab_6">
-     <attribute name="title"><string>[6] ПЕРЕМЕЩЕНИЯ </string></attribute>
-    </widget>
-    <widget class="QWidget" name="tab_7">
-     <attribute name="title"><string>[7] ИНВЕНТАРИЗАЦИЯ</string></attribute>
-    </widget>
-   </widget>
+      </widget>
+      <widget class="QWidget" name="tab_topology">
+       <attribute name="title">
+        <string>[2] ТОПОЛОГИЯ СКЛАДА</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_tab2">
+        <item>
+         <widget class="QTabWidget" name="tabWidget_2">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <widget class="QWidget" name="tab_generator">
+           <attribute name="title">
+            <string>Генератор структуры склада</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_generator">
+            <item>
+             <widget class="QGroupBox" name="group_zone">
+              <property name="title">
+               <string>1. Зона</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_zone">
+               <item>
+                <widget class="QLabel" name="lbl_z_name">
+                 <property name="text">
+                  <string>Название зоны:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="edit_z_name">
+                 <property name="placeholderText">
+                  <string>Например: A или Зона_Хранения</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_zone">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_aisles">
+              <property name="title">
+               <string>2. Ряды (проходы)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_aisles">
+               <item>
+                <widget class="QLabel" name="lbl_a_from">
+                 <property name="text">
+                  <string>От:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_a_from">
+                 <property name="minimum">
+                  <number>0</number>
+                 </property>
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_a_to">
+                 <property name="text">
+                  <string>До:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_a_to">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>10</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_aisles">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="groupBox">
+              <property name="title">
+               <string>3. Стеллаж(шкаф)</string>
+              </property>
+              <widget class="QLabel" name="label_2">
+               <property name="geometry">
+                <rect>
+                 <x>10</x>
+                 <y>30</y>
+                 <width>21</width>
+                 <height>51</height>
+                </rect>
+               </property>
+               <property name="text">
+                <string>От:</string>
+               </property>
+              </widget>
+              <widget class="QSpinBox" name="spinBox">
+               <property name="geometry">
+                <rect>
+                 <x>40</x>
+                 <y>39</y>
+                 <width>90</width>
+                 <height>33</height>
+                </rect>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_3">
+               <property name="geometry">
+                <rect>
+                 <x>140</x>
+                 <y>30</y>
+                 <width>21</width>
+                 <height>51</height>
+                </rect>
+               </property>
+               <property name="text">
+                <string>До:</string>
+               </property>
+              </widget>
+              <widget class="QSpinBox" name="spinBox_2">
+               <property name="geometry">
+                <rect>
+                 <x>170</x>
+                 <y>40</y>
+                 <width>90</width>
+                 <height>33</height>
+                </rect>
+               </property>
+               <property name="minimum">
+                <number>0</number>
+               </property>
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_sections">
+              <property name="title">
+               <string>4. Секции (бэи)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_sections">
+               <item>
+                <widget class="QLabel" name="lbl_s_from">
+                 <property name="text">
+                  <string>От:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_s_from">
+                 <property name="minimum">
+                  <number>0</number>
+                 </property>
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_s_to">
+                 <property name="text">
+                  <string>До:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_s_to">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>30</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_sections">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_tiers">
+              <property name="title">
+               <string>5. Ярусы (уровни)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_tiers">
+               <item>
+                <widget class="QLabel" name="lbl_t_from">
+                 <property name="text">
+                  <string>От:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_t_from">
+                 <property name="minimum">
+                  <number>0</number>
+                 </property>
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_t_to">
+                 <property name="text">
+                  <string>До:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_t_to">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>100</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_tiers">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_cells">
+              <property name="title">
+               <string>6. Ячейки (адреса)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_cells">
+               <item>
+                <widget class="QLabel" name="lbl_c_from">
+                 <property name="text">
+                  <string>От:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_c_from">
+                 <property name="minimum">
+                  <number>0</number>
+                 </property>
+                 <property name="maximum">
+                  <number>999999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_c_to">
+                 <property name="text">
+                  <string>До:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_c_to">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>999999</number>
+                 </property>
+                 <property name="value">
+                  <number>1000</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_cells">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_generate_topology">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background: #c9752f; font-size: 11pt;</string>
+              </property>
+              <property name="text">
+               <string>Сгенерировать структуру склада</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tab_pallets">
+           <attribute name="title">
+            <string>Паллетоместа</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_pallets">
+            <item>
+             <widget class="QGroupBox" name="group_pallet_eur">
+              <property name="title">
+               <string>EUR (800 × 1200)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_pallet_eur">
+               <item>
+                <widget class="QLabel" name="lbl_eur_work">
+                 <property name="text">
+                  <string>Рабочие:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_eur_work">
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_eur_broken">
+                 <property name="text">
+                  <string>В ремонте:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_eur_broken">
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_eur_total">
+                 <property name="text">
+                  <string>Всего: 0</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_pallet_eur">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_pallet_fin">
+              <property name="title">
+               <string>FIN (1000 × 1200)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_pallet_fin">
+               <item>
+                <widget class="QLabel" name="lbl_fin_work">
+                 <property name="text">
+                  <string>Рабочие:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_fin_work">
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_fin_broken">
+                 <property name="text">
+                  <string>В ремонте:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_fin_broken">
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_fin_total">
+                 <property name="text">
+                  <string>Всего: 0</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_pallet_fin">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_pallet_usa">
+              <property name="title">
+               <string>USA (1200 × 1200)</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_pallet_usa">
+               <item>
+                <widget class="QLabel" name="lbl_usa_work">
+                 <property name="text">
+                  <string>Рабочие:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_usa_work">
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_usa_broken">
+                 <property name="text">
+                  <string>В ремонте:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_usa_broken">
+                 <property name="maximum">
+                  <number>99999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_usa_total">
+                 <property name="text">
+                  <string>Всего: 0</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_pallet_usa">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_pallet_total_summary">
+              <property name="text">
+               <string>Итого по всем типам: 0</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="spacer_pallet_bot">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_save_pallets">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background: #8a9a5b; font-size: 11pt;</string>
+              </property>
+              <property name="text">
+               <string>Сохранить данные о паллетах</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tab_equipment">
+           <attribute name="title">
+            <string>Оборудование</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_equipment">
+            <item>
+             <widget class="QGroupBox" name="group_equip_forklift">
+              <property name="title">
+               <string>Погрузчики</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_equip_forklift">
+               <item>
+                <widget class="QLabel" name="lbl_forklift_count">
+                 <property name="text">
+                  <string>Количество:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_forklift_count">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_forklift_work">
+                 <property name="text">
+                  <string>В работе:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_forklift_work">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_equip_forklift">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_equip_stacker">
+              <property name="title">
+               <string>Штабелёры</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_equip_stacker">
+               <item>
+                <widget class="QLabel" name="lbl_stacker_count">
+                 <property name="text">
+                  <string>Количество:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_stacker_count">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_stacker_work">
+                 <property name="text">
+                  <string>В работе:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_stacker_work">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_equip_stacker">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_equip_scanner">
+              <property name="title">
+               <string>Сканеры ШК</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_equip_scanner">
+               <item>
+                <widget class="QLabel" name="lbl_scanner_count">
+                 <property name="text">
+                  <string>Количество:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_scanner_count">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_scanner_work">
+                 <property name="text">
+                  <string>В работе:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_scanner_work">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_equip_scanner">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="group_equip_pallet_truck">
+              <property name="title">
+               <string>Рохли / гидравлические тележки</string>
+              </property>
+              <layout class="QHBoxLayout" name="hbox_equip_pallet_truck">
+               <item>
+                <widget class="QLabel" name="lbl_pallet_truck_count">
+                 <property name="text">
+                  <string>Количество:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_pallet_truck_count">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_pallet_truck_work">
+                 <property name="text">
+                  <string>В работе:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_pallet_truck_work">
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_equip_pallet_truck">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_equip_total_summary">
+              <property name="text">
+               <string>Итого единиц оборудования: 0</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="spacer_equip_bot">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_save_equipment">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>45</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background: #8a9a5b; font-size: 11pt;</string>
+              </property>
+              <property name="text">
+               <string>Сохранить данные об оборудовании</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tab_tier_info">
+           <attribute name="title">
+            <string>Информация о ярусе</string>
+           </attribute>
+           <layout class="QHBoxLayout" name="horizontalLayout_tier_info">
+            <item>
+             <widget class="QWidget" name="widget_tier_selector" native="true">
+              <property name="minimumSize">
+               <size>
+                <width>300</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>360</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_tier_selector">
+               <item>
+                <widget class="QGroupBox" name="group_rack_choice">
+                 <property name="title">
+                  <string>Выбор стеллажа</string>
+                 </property>
+                 <layout class="QFormLayout" name="formLayout_rack_choice">
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="lbl_sel_aisle">
+                    <property name="text">
+                     <string>Ряд:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QComboBox" name="combo_sel_aisle">
+                    <property name="placeholderText">
+                     <string>Выберите ряд…</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="lbl_sel_rack">
+                    <property name="text">
+                     <string>Стеллаж:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QComboBox" name="combo_sel_rack">
+                    <property name="placeholderText">
+                     <string>Выберите стеллаж…</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="0">
+                   <widget class="QLabel" name="lbl_sel_section">
+                    <property name="text">
+                     <string>Секция:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="1">
+                   <widget class="QComboBox" name="combo_sel_section">
+                    <property name="placeholderText">
+                     <string>Выберите секцию…</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="label">
+                    <property name="text">
+                     <string>Зона:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QComboBox" name="comboBox">
+                    <property name="placeholderText">
+                     <string>Выберите зону...</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QGroupBox" name="group_tier_list">
+                 <property name="title">
+                  <string>Ярусы выбранной секции</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="verticalLayout_tier_list">
+                  <item>
+                   <widget class="QListWidget" name="list_tiers">
+                    <property name="alternatingRowColors">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="hbox_tier_list_buttons">
+                    <item>
+                     <widget class="QPushButton" name="btn_tier_add">
+                      <property name="text">
+                       <string>+ Ярус</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QPushButton" name="btn_tier_remove">
+                      <property name="text">
+                       <string>− Удалить</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_tier_selector_bot">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="widget_tier_editor" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_tier_editor">
+               <item>
+                <widget class="QLabel" name="label_tier_header">
+                 <property name="styleSheet">
+                  <string notr="true">font-weight: bold; font-size: 12pt; color: #2f3a1a;</string>
+                 </property>
+                 <property name="text">
+                  <string>Данные яруса</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QGroupBox" name="group_tier_geometry">
+                 <property name="title">
+                  <string>Геометрия яруса</string>
+                 </property>
+                 <layout class="QFormLayout" name="formLayout_tier_geometry">
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="lbl_tier_number">
+                    <property name="text">
+                     <string>Номер яруса:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QSpinBox" name="spin_tier_number">
+                    <property name="minimum">
+                     <number>1</number>
+                    </property>
+                    <property name="maximum">
+                     <number>999</number>
+                    </property>
+                    <property name="value">
+                     <number>1</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="lbl_tier_width">
+                    <property name="text">
+                     <string>Ширина яруса, мм:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QSpinBox" name="spin_tier_width">
+                    <property name="suffix">
+                     <string> мм</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>1200</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="lbl_tier_beam_len">
+                    <property name="text">
+                     <string>Длина балки, мм:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QSpinBox" name="spin_tier_beam_len">
+                    <property name="suffix">
+                     <string> мм</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>2700</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="0">
+                   <widget class="QLabel" name="lbl_tier_beam_span">
+                    <property name="text">
+                     <string>Расстояние между балками, мм:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="3" column="1">
+                   <widget class="QSpinBox" name="spin_tier_beam_span">
+                    <property name="suffix">
+                     <string> мм</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>1000</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="4" column="0">
+                   <widget class="QLabel" name="lbl_tier_depth">
+                    <property name="text">
+                     <string>Глубина яруса, мм:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="4" column="1">
+                   <widget class="QSpinBox" name="spin_tier_depth">
+                    <property name="suffix">
+                     <string> мм</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>1100</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="0">
+                   <widget class="QLabel" name="lbl_tier_height">
+                    <property name="text">
+                     <string>Высота яруса (просвет), мм:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="1">
+                   <widget class="QSpinBox" name="spin_tier_height">
+                    <property name="suffix">
+                     <string> мм</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>1500</number>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QGroupBox" name="group_tier_load">
+                 <property name="title">
+                  <string>Нагрузка</string>
+                 </property>
+                 <layout class="QFormLayout" name="formLayout_tier_load">
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="lbl_tier_load_per_beam">
+                    <property name="text">
+                     <string>Нагрузка на балку, кг:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QSpinBox" name="spin_tier_load_per_beam">
+                    <property name="suffix">
+                     <string> кг</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>1500</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="lbl_tier_load_total">
+                    <property name="text">
+                     <string>Макс. нагрузка на ярус, кг:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QSpinBox" name="spin_tier_load_total">
+                    <property name="suffix">
+                     <string> кг</string>
+                    </property>
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>3000</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="lbl_tier_load_type">
+                    <property name="text">
+                     <string>Тип нагрузки:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QComboBox" name="combo_tier_load_type">
+                    <item>
+                     <property name="text">
+                      <string>Равномерная</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Точечная</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Смешанная</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QGroupBox" name="group_tier_fill">
+                 <property name="title">
+                  <string>Чем заполнен ярус(наиболее выгодное заполенение автоматически)</string>
+                 </property>
+                 <layout class="QFormLayout" name="formLayout_tier_fill">
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="lbl_tier_fill_type">
+                    <property name="text">
+                     <string>Тип заполнения:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QComboBox" name="combo_tier_fill_type">
+                    <item>
+                     <property name="text">
+                      <string>Паллеты EUR</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Паллеты FIN</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Паллеты USA</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Короба (мелкий товар)</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Крупногабарит</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Пусто</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="lbl_tier_fill_count">
+                    <property name="text">
+                     <string>Кол-во мест на ярусе:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QSpinBox" name="spin_tier_fill_count">
+                    <property name="minimum">
+                     <number>0</number>
+                    </property>
+                    <property name="maximum">
+                     <number>100000</number>
+                    </property>
+                    <property name="value">
+                     <number>0</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="lbl_tier_fill_note">
+                    <property name="text">
+                     <string>Примечание:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QLineEdit" name="edit_tier_fill_note">
+                    <property name="placeholderText">
+                     <string>Произвольный комментарий…</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spacer_tier_editor_bot">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="hbox_tier_editor_buttons">
+                 <item>
+                  <spacer name="spacer_tier_editor_buttons">
+                   <property name="orientation">
+                    <enum>Qt::Orientation::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btn_tier_save">
+                   <property name="minimumSize">
+                    <size>
+                     <width>200</width>
+                     <height>45</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">background: #8a9a5b; font-size: 11pt;</string>
+                   </property>
+                   <property name="text">
+                    <string>Сохранить данные яруса</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_receiving">
+       <attribute name="title">
+        <string>[3] ПРИЕМКА</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tab_shipping">
+       <attribute name="title">
+        <string>[4] Отгрузка</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tab_reports">
+       <attribute name="title">
+        <string>[5] Отчеты</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_tab5">
+        <item>
+         <widget class="QWidget" name="widget_reports_menu" native="true">
+          <property name="minimumSize">
+           <size>
+            <width>250</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>300</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_reports_menu">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="label_group_1">
+             <property name="text">
+              <string>Склад и Остатки</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_stock">
+             <property name="text">
+              <string>Остатки на складе</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_occupancy">
+             <property name="text">
+              <string>Загруженность склада</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_deadstock">
+             <property name="text">
+              <string>Залежалый товар</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_group_2">
+             <property name="text">
+              <string>Клиенты (3PL)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_by_client">
+             <property name="text">
+              <string>Остатки по клиентам</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_client_debt">
+             <property name="text">
+              <string>Задолженности клиентов</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_group_3">
+             <property name="text">
+              <string>Движение товара</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_inbound">
+             <property name="text">
+              <string>Журнал приёмок</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_outbound">
+             <property name="text">
+              <string>Журнал отгрузок</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_movements">
+             <property name="text">
+              <string>История перемещений</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_group_4">
+             <property name="text">
+              <string>Аналитика и Биллинг</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_billing">
+             <property name="text">
+              <string>Начисления за хранение</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_report_abc">
+             <property name="text">
+              <string>ABC-анализ товаров</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="verticalSpacer_menu">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="frame_report_viewer">
+          <property name="styleSheet">
+           <string notr="true">QFrame { background: #ffffff; border: 1px solid #c9c2ad; border-radius: 4px; }</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Sunken</enum>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_report_viewer">
+           <item>
+            <widget class="QLabel" name="label_report_header">
+             <property name="text">
+              <string>Выберите отчет в меню слева...</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignmentFlag::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableWidget_report_data">
+             <property name="editTriggers">
+              <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+             </property>
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_movements">
+       <attribute name="title">
+        <string>[6] ПЕРЕМЕЩЕНИЯ </string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tab_inventory">
+       <attribute name="title">
+        <string>[7] ИНВЕНТАРИЗАЦИЯ</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="tab">
+       <attribute name="title">
+        <string>Тех. Журнал ПО</string>
+       </attribute>
+      </widget>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
-   <property name="geometry"><rect><x>0</x><y>0</y><width>1028</width><height>22</height></rect></property>
-   <widget class="QMenu" name="menu"><property name="title"><string>Файл</string></property></widget>
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1028</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>Файл</string>
+    </property>
+   </widget>
    <addaction name="menu"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>

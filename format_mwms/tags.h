@@ -1,24 +1,27 @@
 #ifndef TAGS_H
 #define TAGS_H
+#include <filesystem>
 #include<string_view>
-
+#include<windows.h>
 
 namespace mwms::tags {
+inline std::filesystem::path get_executable_path() {
+    wchar_t buffer[MAX_PATH];
+    GetModuleFileNameW(NULL, buffer, MAX_PATH);
+    return std::filesystem::path(buffer);
+}
+
+class TagId {
+public:
+    constexpr explicit TagId(std::string_view sv) : value_(sv) {}
+     std::string_view value() const { return value_; }
+private:
+    std::string_view value_;
+};
 
 
-constexpr std::string_view Version = "V";
-
-//Topology physical warehouse
-constexpr std::string_view Zone = "Z";
-constexpr std::string_view Row = "R";
-constexpr std::string_view Section = "S";
-constexpr std::string_view Tier = "T";
-constexpr std::string_view Cell = "C";
-
-// Topology condition pallete
-constexpr std::string_view EUR = "EUR";
-constexpr std::string_view FIN = "FIN";
-constexpr std::string_view USA = "USA";
+inline  TagId physical_topology_MWMS{(get_executable_path() / "physical_topology.mwms").string()};
+inline  TagId physical_topology_pallets_MWMS{(get_executable_path() /"physical_topology_pallets.mwms").string()};
 
 
 }
