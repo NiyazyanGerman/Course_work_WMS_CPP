@@ -4,51 +4,82 @@
 
 #include <any>
 #include <cstdint>
+#include <optional>
+#include <qdebug.h>
+#include <qlogging.h>
+#include <string_view>
 #include <unordered_map>
-#include <format>
-
-
+#include<string>
+#include<optional>
 
 class wms_seriaizable_base;
+class file_formater;
 
-#pragma pack(push,1)
-class file_formater
+
+
+template<typename T>
+struct value_codec
 {
+    static_assert(sizeof(T)==0,"THIS TYPE IS NOT SERIALIZER");
+};
 
-
-    std::unordered_map<std::string_view,std::any> serialization_u_map;
-    inline static constexpr char succeful_commit[7] = "COMMIT";
-    inline static constexpr char start[6] = "START";
-    inline static constexpr char end[4] = "END";
-
-
-public:
-    template<typename serializeble_scheme>
-    file_formater formater(const serializeble_scheme& object);
-
-    file_formater();
+template<>
+struct value_codec<std::string>
+{
+    static std::string encode(const std::string& s)
+    {
+        return s;
+    }
+    static std::string decode(const std::string& s)
+    {
+        return s;
+    }
 
 };
-#pragma pack(pop)
 
-template<typename serializeble_scheme>
-file_formater file_formater::formater(const serializeble_scheme &object)
+class file_formater
 {
+    using serialization_u_map = std::unordered_map<std::string,std::any>;
 
-    object.for_each([](auto id, const auto& val) {
-        using TargetBinding = typename decltype(id)::type;
-        using ValueType = typename TargetBinding::type;
+public:
 
-        std::string result_str = std::format("[ {} ] | VALUE: {} | VALUE TYPE: {}\n",
-                                             std::string_view(TargetBinding::name),
-                                             val,
-                                             typeid(ValueType).name());
+    template<typename Schema>
+    static serialization_u_map serialize_data(const Schema& scheme)
+    {
+        serialization_u_map result;
 
-    });
+        result.reserve(scheme.size());
+
+        scheme.for_each([&result](auto schem, const auto& val){
+            using c_bindind = typename decltype(schem)::type;
+            using c_value_type = typename c_bindind::type;
+
+            std::string_view key = c_bindind::name;
+
+            result[std::string(key.begin(),key.end())] = value_codec<c_value_type>::encode(val);
+        });
+        return result;
+    }
+
+    template<typename Schema>
+    static void deserialize_data(std::unordered_map<std::string,std::any>& result, const Schema& scheme)
+    {
+
+        scheme.for_each([&result](auto schem, const auto& val){
+            using c_bindind = typename decltype(schem)::type;
+            using c_value_type = typename c_bindind::type;
+            std::string_view key = c_bindind::name;
+
+            result[std::string(key.begin(),key.end())] = value_codec<c_value_type>::decode(val);
+        });
+    }
 
 
-    return {};
-}
+    std::optional<std::pair<std::string,std::any>>& decode_scheme(const std::unordered_map<std::string,std::any>& result);
+
+};
+
+
 
 
 

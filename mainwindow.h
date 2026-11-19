@@ -2,6 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include"TreeControllerTopology.h"
+
+class warehouse_topology;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -24,5 +27,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+    std::unique_ptr<warehouse_topology> topology;
+    TreeControllerTopology tct;
 };
 #endif // MAINWINDOW_H

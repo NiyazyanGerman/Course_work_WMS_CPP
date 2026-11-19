@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1028</width>
+    <width>956</width>
     <height>852</height>
    </rect>
   </property>
@@ -334,6 +334,9 @@ QTableView, QTableWidget {
            </attribute>
            <layout class="QVBoxLayout" name="verticalLayout_generator">
             <item>
+             <widget class="QTreeWidget" name="treeWidge_physical_topology"/>
+            </item>
+            <item>
              <widget class="QGroupBox" name="group_zone">
               <property name="title">
                <string>1. Зона</string>
@@ -383,7 +386,7 @@ QTableView, QTableWidget {
                 </widget>
                </item>
                <item>
-                <widget class="QSpinBox" name="spin_a_from">
+                <widget class="QSpinBox" name="spin_rows_from">
                  <property name="minimum">
                   <number>0</number>
                  </property>
@@ -403,7 +406,7 @@ QTableView, QTableWidget {
                 </widget>
                </item>
                <item>
-                <widget class="QSpinBox" name="spin_a_to">
+                <widget class="QSpinBox" name="spin_rows_end">
                  <property name="minimum">
                   <number>1</number>
                  </property>
@@ -432,62 +435,52 @@ QTableView, QTableWidget {
              </widget>
             </item>
             <item>
-             <widget class="QGroupBox" name="groupBox">
+             <widget class="QGroupBox" name="group_shkaf">
               <property name="title">
                <string>3. Стеллаж(шкаф)</string>
               </property>
-              <widget class="QLabel" name="label_2">
-               <property name="geometry">
-                <rect>
-                 <x>10</x>
-                 <y>30</y>
-                 <width>21</width>
-                 <height>51</height>
-                </rect>
-               </property>
-               <property name="text">
-                <string>От:</string>
-               </property>
-              </widget>
-              <widget class="QSpinBox" name="spinBox">
-               <property name="geometry">
-                <rect>
-                 <x>40</x>
-                 <y>39</y>
-                 <width>90</width>
-                 <height>33</height>
-                </rect>
-               </property>
-              </widget>
-              <widget class="QLabel" name="label_3">
-               <property name="geometry">
-                <rect>
-                 <x>140</x>
-                 <y>30</y>
-                 <width>21</width>
-                 <height>51</height>
-                </rect>
-               </property>
-               <property name="text">
-                <string>До:</string>
-               </property>
-              </widget>
-              <widget class="QSpinBox" name="spinBox_2">
-               <property name="geometry">
-                <rect>
-                 <x>170</x>
-                 <y>40</y>
-                 <width>90</width>
-                 <height>33</height>
-                </rect>
-               </property>
-               <property name="minimum">
-                <number>0</number>
-               </property>
-               <property name="maximum">
-                <number>9999</number>
-               </property>
-              </widget>
+              <layout class="QHBoxLayout" name="horizontalLayout">
+               <item>
+                <widget class="QLabel" name="label_2">
+                 <property name="text">
+                  <string>От:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_rack_from"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_3">
+                 <property name="text">
+                  <string>До:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="spin_rack_end">
+                 <property name="minimum">
+                  <number>0</number>
+                 </property>
+                 <property name="maximum">
+                  <number>9999</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="horizontalSpacer_2">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
              </widget>
             </item>
             <item>
@@ -524,7 +517,7 @@ QTableView, QTableWidget {
                 </widget>
                </item>
                <item>
-                <widget class="QSpinBox" name="spin_s_to">
+                <widget class="QSpinBox" name="spin_s_end">
                  <property name="minimum">
                   <number>1</number>
                  </property>
@@ -586,7 +579,7 @@ QTableView, QTableWidget {
                 </widget>
                </item>
                <item>
-                <widget class="QSpinBox" name="spin_t_to">
+                <widget class="QSpinBox" name="spin_t_end">
                  <property name="minimum">
                   <number>1</number>
                  </property>
@@ -648,7 +641,7 @@ QTableView, QTableWidget {
                 </widget>
                </item>
                <item>
-                <widget class="QSpinBox" name="spin_c_to">
+                <widget class="QSpinBox" name="spin_c_end">
                  <property name="minimum">
                   <number>1</number>
                  </property>
@@ -1913,7 +1906,7 @@ QTableView, QTableWidget {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1028</width>
+     <width>956</width>
      <height>22</height>
     </rect>
    </property>

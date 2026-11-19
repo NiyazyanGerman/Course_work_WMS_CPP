@@ -52,6 +52,10 @@ qt_add_executable(WMS
     format_mwms/condition_file_formater_logs.h
     warehouse_topology.h warehouse_topology.cpp
     format_mwms/file_worker_pool.h format_mwms/file_worker_pool.cpp
+    format_mwms/validate_schema.h format_mwms/validate_schema.cpp
+    format_mwms/IO_file_format/file_writter.h format_mwms/IO_file_format/file_writter.cpp
+    format_mwms/IO_file_format/file_reader.h format_mwms/IO_file_format/file_reader.cpp
+    TreeControllerTopology.h TreeControllerTopology.cpp
 
 )
 
