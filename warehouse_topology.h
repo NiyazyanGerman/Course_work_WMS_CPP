@@ -8,6 +8,7 @@
 #include<utility>
 #include"format_mwms/file_formater.h"
 #include"format_mwms/IO_file_format/file_writter.h"
+#include"core/main_callback_header.h"
 
 
 using u16 = std::uint16_t;
@@ -47,8 +48,20 @@ class warehouse_topology : public wms_seriaizable_base
     friend class file_reader;
 
 public:
+
+    main_callback_header<> writed_finished;
+
+
     auto& get_schema() { return ts; }
     const auto& get_schema() const { return ts; }
+    // template<typename SO>
+    // void set_schema(const SO& s)
+    // {
+    //     this->ts& = s;
+    // }
+
+        // const auto& get_schema() const { return ts; }
+
     warehouse_topology(std::string z,
                        upair row,
                        upair r,

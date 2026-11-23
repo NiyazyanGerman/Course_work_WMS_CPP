@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include"TreeControllerTopology.h"
+#include"format_mwms/IO_file_format/file_reader.h"
 
 class warehouse_topology;
 
@@ -28,6 +29,9 @@ private slots:
 private:
     Ui::MainWindow *ui;
     std::unique_ptr<warehouse_topology> topology;
-    TreeControllerTopology tct;
+    TreeControllerTopology* tct;
+    file_reader reader;
+    Dispather d;
+
 };
 #endif // MAINWINDOW_H

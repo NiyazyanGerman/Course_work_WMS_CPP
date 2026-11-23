@@ -35,6 +35,7 @@ void warehouse_topology::formater(std::any serializble_obkect)
 
     std::thread([this](){
         writter.write_async(ts);
+        writed_finished.emit_signal();
     }).detach();
 
     return;

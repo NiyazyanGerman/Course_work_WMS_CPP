@@ -7,12 +7,13 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , tct(ui->treeWidge_physical_topology,this)
+    , tct (nullptr)
 
 {
     ui->setupUi(this);
     ui->tableWidget->horizontalHeader()->resizeSections(QHeaderView::ResizeToContents);
 
+    tct = new TreeControllerTopology(ui->treeWidge_physical_topology, this);
     ui->treeWidge_physical_topology->clear();
 }
 
@@ -54,12 +55,18 @@ void MainWindow::on_btn_generate_topology_clicked()
     cells
 );
 
-    topology->serialize();
 
-    tct.set_data(*topology.get());
+
+
+ topology->writed_finished.connect_slot([this](){
+     auto wt = reader.read_object<warehouse_topology>(mwms::tags::physical_topology_MWMS);
+    tct->set_data(wt);
+
+ });
+
+ topology->serialize();
+
 
  return;
-
-
 }
 

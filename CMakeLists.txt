@@ -56,6 +56,7 @@ qt_add_executable(WMS
     format_mwms/IO_file_format/file_writter.h format_mwms/IO_file_format/file_writter.cpp
     format_mwms/IO_file_format/file_reader.h format_mwms/IO_file_format/file_reader.cpp
     TreeControllerTopology.h TreeControllerTopology.cpp
+    core/main_callback_header.h core/main_callback_header.cpp
 
 )
 
