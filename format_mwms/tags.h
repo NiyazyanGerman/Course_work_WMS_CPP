@@ -39,8 +39,6 @@ inline static constexpr std::string_view end_row_file_formater = "\n";
 inline static constexpr std::string_view separator_for_pair = "-";
 
 
-#include <cstdint>
-
 enum field_tag_product : uint8_t {
     TAG_OWNER = 0x01,
     TAG_NAME = 0x02,

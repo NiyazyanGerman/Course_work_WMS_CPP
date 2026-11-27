@@ -13,7 +13,11 @@ class cell_place;
 #include <string>
 
 template<typename T>
-struct value_codec<T, std::enable_if_t<std::is_arithmetic_v<T>>>
+concept Integral = std::is_integral_v<T>;
+
+
+template<Integral T>
+struct value_codec<T>
 {
     static std::string encode(const T data)
     {
