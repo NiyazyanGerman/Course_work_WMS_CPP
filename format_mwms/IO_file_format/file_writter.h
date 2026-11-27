@@ -6,7 +6,7 @@
 #include"../tags.h"
 #include<thread>
 #include"../file_formater.h"
-
+#include<QThread>
 class file_writter
 {
 public:
@@ -16,9 +16,12 @@ public:
     void write_async(const SO& serializble_object)
     {
 
-        file = pool.try_get_file_object(mwms::tags::physical_topology_MWMS);
+        qDebug() << &pool << "THREAD ID " << QThread::currentThread();
+
+        auto file = pool.try_get_file_object(mwms::tags::physical_topology_MWMS);
         if(file.has_value())
         {
+           // std::this_thread::sleep_for(std::chrono::seconds(5));
 
             std::ofstream ofile(std::string(file.value()->value()),std::ios::out| std::ios::app);
 
@@ -35,14 +38,13 @@ public:
             qDebug() << "no value:";
         }
 
-
     }
 
 
 private:
     file_worker_pool& pool = file_worker_pool::instance(mwms::tags::tags);
 
-    std::optional<file_path> file;
+    //std::optional<file_path> file;
 };
 
 #endif // FILE_WRITTER_H

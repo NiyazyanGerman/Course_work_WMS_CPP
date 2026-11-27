@@ -185,7 +185,7 @@ QDialogButtonBox QPushButton { min-width: 90px; }
          </property>
          <item>
           <property name="text">
-           <string>-- Не указана --</string>
+           <string>Не указана</string>
           </property>
          </item>
          <item>

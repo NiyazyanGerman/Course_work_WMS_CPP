@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
 
     MainWindow w;
 
-    warehouse_topology t;
+//    warehouse_topology t;
 
 
     w.show();

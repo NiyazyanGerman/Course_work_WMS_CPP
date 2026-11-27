@@ -22,7 +22,7 @@ void warehouse_topology::serialize()
     ts.set<"stage">(this->stage);
     ts.set<"cell">(this->cells);
 
-    this->formater(&ts);
+    this->formaterd(&ts);
 
     //file_formater f;
     // f.formater(ts,"topology");
@@ -30,13 +30,17 @@ void warehouse_topology::serialize()
 
 }
 
-void warehouse_topology::formater(std::any serializble_obkect)
+void warehouse_topology::formaterd(std::any serializble_obkect)
 {
 
-    std::thread([this](){
+    std::thread t([this](){
         writter.write_async(ts);
+        m_sender s;
+
         writed_finished.emit_signal();
-    }).detach();
+    });
+
+    t.join();
 
     return;
 }

@@ -5,6 +5,8 @@
 #include"../file_worker_pool.h"
 #include<concepts>
 #include"../file_formater.h"
+#include<QThread>
+#include"../../core/main_callback_header.h"
 
 template <typename T>
 concept HasSchema = requires(T a) {
@@ -17,13 +19,17 @@ class file_reader
 {
 public:
 
+    inline static m_signal<> read_succeful;
+
     file_reader();
 
 template<HasSchema TObjectReturn>
 static TObjectReturn read_object(mwms::tags::TagId& file)
 {
 
-    auto ifile_ptr = pool.try_get_file_object(file);
+    qDebug() << &pool << "THREAD ID " << QThread::currentThread();
+
+    auto ifile_ptr = pool.try_get_file_object(mwms::tags::physical_topology_MWMS);
    TObjectReturn return_value;
 
     if(ifile_ptr.has_value())
@@ -57,7 +63,10 @@ static TObjectReturn read_object(mwms::tags::TagId& file)
                 value = value_codec<Type>::decode(it->second);
             }
         });
+
     }
+
+    read_succeful.emit_signal();
 
     return return_value;
 

@@ -4,7 +4,7 @@
 #include <QMainWindow>
 #include"TreeControllerTopology.h"
 #include"format_mwms/IO_file_format/file_reader.h"
-
+#include"core/main_callback_header.h"
 class warehouse_topology;
 
 QT_BEGIN_NAMESPACE
@@ -31,7 +31,8 @@ private:
     std::unique_ptr<warehouse_topology> topology;
     TreeControllerTopology* tct;
     file_reader reader;
-    Dispather d;
+    m_sender* d;
+
 
 };
 #endif // MAINWINDOW_H

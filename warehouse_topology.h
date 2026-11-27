@@ -49,7 +49,7 @@ class warehouse_topology : public wms_seriaizable_base
 
 public:
 
-    main_callback_header<> writed_finished;
+    m_signal<> writed_finished;
 
 
     auto& get_schema() { return ts; }
@@ -87,7 +87,7 @@ public:
 
 protected:
 
-    void formater(std::any serializble_obkect) override;
+    void formaterd(std::any serializble_obkect);
 
 
 private:

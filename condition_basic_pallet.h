@@ -3,6 +3,10 @@
 
 #include <cstdint>
 #include <memory>
+
+namespace mwms {
+
+
 namespace condition_basic_pallet {
 
 enum class status_code_pallete : std::uint8_t{
@@ -35,6 +39,8 @@ class property_basic_pallet
 };
 
 
+
+}
 
 }
 

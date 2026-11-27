@@ -1,0 +1,16 @@
+#ifndef OUTPUT_BINARY_WSO_H
+#define OUTPUT_BINARY_WSO_H
+
+#include <cstdint>
+class output_binary_wso
+{
+public:
+    output_binary_wso();
+    
+    void u8(std::uint8_t) {
+        
+    }
+privat
+};
+
+#endif // OUTPUT_BINARY_WSO_H

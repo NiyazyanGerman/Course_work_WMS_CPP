@@ -75,8 +75,8 @@ struct GetIndexByBoundName<searh_name,index,Binding<searh_name,FirstType>,Rest..
     static constexpr std::size_t value = index;
 };
 
-template<FixedString search_name,std::size_t index,typename OtherBinding,typename ... Rest>
-struct GetIndexByBoundName<search_name,index,OtherBinding,Rest...>
+template<FixedString search_name,std::size_t index,typename OldOtherBinding,typename ... Rest>
+struct GetIndexByBoundName<search_name,index,OldOtherBinding,Rest...>
 {
     static constexpr std::size_t value = GetIndexByBoundName<search_name,index + 1,Rest...>::value;
 };
@@ -201,7 +201,6 @@ protected:
     };
 
 
-    virtual void formater(std::any serializble_object_schema) = 0;
 
     virtual ~wms_seriaizable_base() = default;
 };

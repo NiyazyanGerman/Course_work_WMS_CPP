@@ -16,8 +16,7 @@ class wms_seriaizable_base;
 class file_formater;
 
 
-
-template<typename T>
+template<typename T, typename Enable = void>
 struct value_codec
 {
     static_assert(sizeof(T)==0,"THIS TYPE IS NOT SERIALIZER");
