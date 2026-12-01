@@ -27,6 +27,7 @@ void m_sender::exec_procces()
 
     std::queue<std::function<void()>> local_tasks;
 
+    qDebug() << local_tasks.size() << "size tasks sender";
     while(isRun.load())
     {
         {

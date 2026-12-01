@@ -35,7 +35,7 @@ template<FixedString format_name, typename Type>
 struct Binding
 {
     using type = Type;
-    static constexpr auto name = format_name;
+    static constexpr std::string name = format_name;
     Type value{};
 };
 

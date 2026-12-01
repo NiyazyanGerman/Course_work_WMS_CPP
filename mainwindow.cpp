@@ -8,10 +8,12 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , tct (nullptr)
-    ,d(new m_sender())
+    //,d(new m_sender())
 
 {
+
     ui->setupUi(this);
+    form = new add_new_product_form(this);
     ui->tableWidget->horizontalHeader()->resizeSections(QHeaderView::ResizeToContents);
     tct = new TreeControllerTopology(ui->treeWidge_physical_topology, this);
     ui->treeWidge_physical_topology->clear();
@@ -24,8 +26,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_btn_add_new_product_clicked()
 {
-    add_new_product_form* form = new add_new_product_form(this);
-    form->exec();
+    form->show();
 }
 
 
@@ -54,13 +55,13 @@ void MainWindow::on_btn_generate_topology_clicked()
 
 
 
- auto con_id = topology->writed_finished.connect_slot([this](){
-    qDebug() << "slot 1 start";
+ // auto con_id = topology->writed_finished.connect_slot([this](){
+ //    qDebug() << "slot 1 start";
 
-    tct->set_data(reader.read_object<warehouse_topology>(mwms::tags::physical_topology_MWMS));
+ //    tct->set_data(reader.read_object<warehouse_topology>(mwms::tags::physical_topology_MWMS));
 
-    qDebug() << "slot 1 end";
- },d);
+ //    qDebug() << "slot 1 end";
+ // },d);
 
 
 

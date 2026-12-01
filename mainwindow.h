@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include"TreeControllerTopology.h"
+#include "add_new_product_form.h"
 #include"format_mwms/IO_file_format/file_reader.h"
 #include"core/main_callback_header.h"
 class warehouse_topology;
@@ -31,7 +32,8 @@ private:
     std::unique_ptr<warehouse_topology> topology;
     TreeControllerTopology* tct;
     file_reader reader;
-    m_sender* d;
+    add_new_product_form* form;
+   // m_sender* d;
 
 
 };

@@ -3,11 +3,16 @@
 #include <iostream>
 
 #include<chrono>
-
+#include"format_mwms/IO_file_format/serialize_binary.h"
+#include"format_mwms/IO_file_format/output_binary_device.h"
+#include<thread>
 
 void object_product::serialize()
 {
-    ps.set<"client">(this->client);
+
+
+
+    ps.set<"owner">(this->client);
     ps.set<"name">(this->name);
     ps.set<"sku">(this->sku);
     ps.set<"category">(this->category);
@@ -28,27 +33,23 @@ void object_product::serialize()
     ps.set<"handling_price">(this->handling_price);
     ps.set<"nds">(this->nds);
 
-    ps.set<"serial">(this->serial);
-    ps.set<"batch">(this->batch);
-    ps.set<"fragile">(this->fragile);
-    ps.set<"marking">(this->marking);
-    ps.set<"expiration">(this->expiration);
+    r.emit_signal();
 
-    std::thread t([this]() {
-        writter.write_async(ps);
-        // m_sender s;
-        // writed_finished.emit_signal();
-    });
-
-    t.join();
-
-    return;
 
 }
 object_product::object_product() {
 
 
+    s = new m_sender();
+    d = new serialize_binary();
+    auto id = this->r.connect_slot([this](){
+        qDebug() << "sigm";
+        std::thread t([this]() mutable {
+            d->serialize_batch(ps);
+        });
 
+        t.join();
 
+    },s);
 
 }

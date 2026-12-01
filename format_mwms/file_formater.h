@@ -11,30 +11,7 @@
 #include <unordered_map>
 #include<string>
 #include<optional>
-
-class wms_seriaizable_base;
-class file_formater;
-
-
-template<typename T>
-struct value_codec
-{
-    static_assert(sizeof(T)==0,"THIS TYPE IS NOT SERIALIZER");
-};
-
-template<>
-struct value_codec<std::string>
-{
-    static std::string encode(const std::string& s)
-    {
-        return s;
-    }
-    static std::string decode(const std::string& s)
-    {
-        return s;
-    }
-
-};
+#include"registry_type_value_codec.h"
 
 class file_formater
 {

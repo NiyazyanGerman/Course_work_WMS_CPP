@@ -11,7 +11,15 @@
 #include<atomic>
 #include<ranges>
 
-
+// BETA
+enum class TYPE_CONNECTION : std::uint16_t
+{
+    AUTO = 0xA,
+    DIRECT= 0xB,
+    SSC = 0xC,
+    UNIQUE = 0xD,
+};
+// END BETA
 
 class m_sender : public std::enable_shared_from_this<m_sender>
 {
@@ -94,12 +102,18 @@ public:
             local_slots = c_slots;
         }
 
+        qDebug() << local_slots.size() << "size tasks signal";
         for(slot& c : local_slots)
         {
             if(c.c_dispather->get_thread_id() == std::this_thread::get_id()){
+
+                qDebug() <<"CT";
                 c.c_slot(args...);
+
             }else if(c.c_dispather && c.c_dispather->get_thread_id() != std::this_thread::get_id())
             {
+
+                qDebug() <<"CA";
                 c.c_dispather->post_another_thread_function(
                     [s = std::move(c.c_slot),tup = std::make_tuple(args...)]() mutable{
                         std::apply(std::move(s),std::move(tup));

@@ -7,6 +7,8 @@
 #include<thread>
 #include"../file_formater.h"
 #include<QThread>
+#include"../registry_type_value_codec.h"
+
 class file_writter
 {
 public:

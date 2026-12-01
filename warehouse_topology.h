@@ -49,7 +49,7 @@ class warehouse_topology : public wms_seriaizable_base
 
 public:
 
-    m_signal<> writed_finished;
+//    m_signal<> writed_finished;
 
 
     auto& get_schema() { return ts; }

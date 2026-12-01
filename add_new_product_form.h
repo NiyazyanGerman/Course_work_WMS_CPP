@@ -21,7 +21,7 @@ public slots:
     void on_buttonBox_accepted();
 private:
     Ui::add_new_product_form *ui;
-    //std::unique_ptr<object_product> op;
+    std::unique_ptr<object_product> op;
 
     file_writter writter;
 };

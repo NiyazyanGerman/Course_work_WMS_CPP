@@ -7,6 +7,8 @@
 #include"../file_formater.h"
 #include<QThread>
 #include"../../core/main_callback_header.h"
+#include"../registry_type_value_codec.h"
+#include"../../core/wms_seriaizable_base.h"
 
 template <typename T>
 concept HasSchema = requires(T a) {

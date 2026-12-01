@@ -57,6 +57,12 @@ qt_add_executable(WMS
     format_mwms/IO_file_format/file_reader.h format_mwms/IO_file_format/file_reader.cpp
     TreeControllerTopology.h TreeControllerTopology.cpp
     core/main_callback_header.h core/main_callback_header.cpp
+    format_mwms/file_header.h format_mwms/file_header.cpp
+    format_mwms/IO_file_format/output_binary_device.h format_mwms/IO_file_format/output_binary_device.cpp
+    format_mwms/IO_file_format/input_binary_device.h format_mwms/IO_file_format/input_binary_device.cpp
+    format_mwms/IO_file_format/utils_binary_format.h format_mwms/IO_file_format/utils_binary_format.cpp
+    format_mwms/IO_file_format/serialize_binary.h format_mwms/IO_file_format/serialize_binary.cpp
+    format_mwms/registry_type_value_codec.h format_mwms/registry_type_value_codec.cpp
 
 )
 

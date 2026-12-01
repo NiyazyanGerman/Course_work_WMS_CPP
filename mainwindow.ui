@@ -231,7 +231,7 @@ QTableView, QTableWidget {
     <item>
      <widget class="QTabWidget" name="tabWidget">
       <property name="currentIndex">
-       <number>1</number>
+       <number>3</number>
       </property>
       <widget class="QWidget" name="tab_nomenclature">
        <attribute name="title">
@@ -326,7 +326,7 @@ QTableView, QTableWidget {
         <item>
          <widget class="QTabWidget" name="tabWidget_2">
           <property name="currentIndex">
-           <number>0</number>
+           <number>3</number>
           </property>
           <widget class="QWidget" name="tab_generator">
            <attribute name="title">
@@ -334,7 +334,13 @@ QTableView, QTableWidget {
            </attribute>
            <layout class="QVBoxLayout" name="verticalLayout_generator">
             <item>
-             <widget class="QTreeWidget" name="treeWidge_physical_topology"/>
+             <widget class="QTreeWidget" name="treeWidge_physical_topology">
+              <column>
+               <property name="text">
+                <string notr="true">1</string>
+               </property>
+              </column>
+             </widget>
             </item>
             <item>
              <widget class="QGroupBox" name="group_zone">

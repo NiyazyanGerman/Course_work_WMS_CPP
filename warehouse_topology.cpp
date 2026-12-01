@@ -37,7 +37,7 @@ void warehouse_topology::formaterd(std::any serializble_obkect)
         writter.write_async(ts);
         m_sender s;
 
-        writed_finished.emit_signal();
+        //writed_finished.emit_signal();
     });
 
     t.join();

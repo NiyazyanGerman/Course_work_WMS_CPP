@@ -6,64 +6,24 @@
 #include"core/wms_seriaizable_base.h"
 #include"condition_basic_pallet.h"
 #include "format_mwms/IO_file_format/file_writter.h"
+#include"core/main_callback_header.h"
+#include "format_mwms/IO_file_format/serialize_binary.h"
+#include<memory>
 
 class cell_place;
-
-#include <type_traits>
-#include <string>
-
-template<typename T>
-concept Integral = std::is_integral_v<T>;
-
-
-template<Integral T>
-struct value_codec<T>
-{
-    static std::string encode(const T data)
-    {
-        return std::to_string(data);
-    }
-
-    static T decode(const std::string& s)
-    {
-        if constexpr (std::is_same_v<T, bool>)
-            return s == "1" || s == "true";
-        else if constexpr (std::is_integral_v<T>)
-            return static_cast<T>(std::stoll(s));
-        else
-            return static_cast<T>(std::stod(s));
-    }
-};
-
-template<>
-struct value_codec<mwms::condition_basic_pallet::PalletType>
-{
-    static std::string encode(const mwms::condition_basic_pallet::PalletType pallete)
-    {
-        std::string result = std::to_string(static_cast<std::uint8_t>(pallete));
-
-        return result;
-    }
-
-    static mwms::condition_basic_pallet::PalletType decode(const std::string& pair)
-    {
-        mwms::condition_basic_pallet::PalletType p = static_cast<mwms::condition_basic_pallet::PalletType>(std::stoi(pair));
-
-        return p;
-    }
-
-};
-
 
 
 
 class object_product : public wms_seriaizable_base
 {
 
+    m_signal<> r;
+    m_sender* s;
+
     using PT = mwms::condition_basic_pallet::PalletType;
   //  std::unique_ptr<cell_place> current_product_location; // very big 32 bytes
     using product_schema = schema<
-        Binding<"client", std::string>,
+        Binding<"owner", std::string>,
         Binding<"name", std::string>,
         Binding<"sku", std::string>,
         Binding<"category", std::string>,
@@ -71,7 +31,7 @@ class object_product : public wms_seriaizable_base
         Binding<"unit", std::string>,
         Binding<"barcode", std::string>,
 
-        Binding<"weight", double>,
+        Binding<"weight", uint16_t>,
         Binding<"dim_x", uint16_t>,
         Binding<"dim_y", uint16_t>,
         Binding<"dim_z", uint16_t>,
@@ -80,15 +40,9 @@ class object_product : public wms_seriaizable_base
         Binding<"temp", std::string>,
 
         Binding<"tariff_group", std::string>,
-        Binding<"storage_price", double>,
-        Binding<"handling_price", double>,
-        Binding<"nds", std::string>,
-
-        Binding<"serial", bool>,
-        Binding<"batch", bool>,
-        Binding<"fragile", bool>,
-        Binding<"marking", bool>,
-        Binding<"expiration", bool>
+        Binding<"storage_price", uint16_t>,
+        Binding<"handling_price", uint16_t>,
+        Binding<"nds", std::string>
     >;
 
   product_schema ps;
@@ -121,6 +75,8 @@ public:
     void serialize();
 
     file_writter writter;
+
+    serialize_binary* d;
 public:
     object_product();
 
